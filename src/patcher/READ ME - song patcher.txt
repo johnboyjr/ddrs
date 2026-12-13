@@ -1,0 +1,27 @@
+DDR S song patcher (for the DDR S web page)
+===========================================
+
+Makes a NEW copy of your DDR S .ipa with your own StepMania songs in it. Your .ipa is only read.
+Use the new .ipa on the DDR S web page ("use another .ipa" if the page already has one).
+Only songs you pick yourself; nothing is downloaded.
+
+Needs (Windows): Python (python.org, tick "Add python.exe to PATH"), and ffmpeg.exe in this
+folder (or on PATH). Pillow is installed automatically the first time.
+
+1. Put your DDR S .ipa (European version 1.1.5) in this folder.
+2. Put your songs in "Custom Songs": one folder per song, with its .sm or .ssc and its music
+   (.ogg / .mp3 / .wav). Run "Add songs.bat" once to create the folder.
+3. Optional: choose which songs get replaced - run "List slots.bat", then copy
+   slots.example.txt to slots.txt and fill it in.
+4. Double-click "Add songs.bat". It writes "<your ipa> + custom songs.ipa" next to yours.
+
+How it works
+ - DDR S has 27 song slots; each of your songs replaces one (up to 25: the two tutorial slots stay).
+ - Charts: dance-single Beginner / Easy / Medium / Hard become Beginner / Basic / Difficult / Expert.
+   A missing one uses the nearest chart. Doubles and Challenge charts are left out (DDR S has none).
+   Ratings above 10 are shown as 10.
+ - Music is converted to MP3 (and a 15 s preview from the song's SAMPLESTART).
+ - Each song gets a title image drawn from its TITLE and ARTIST.
+ - The song-select banner (the big picture) still shows the replaced song's art for now.
+ - The groove radar values are an approximation worked out from the chart.
+ - A song in a slot the game keeps locked stays locked until that slot is unlocked in the game.

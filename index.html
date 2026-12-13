@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DDR S">
+<link rel="manifest" href="manifest.json">
+<title>DDR S</title>
+<meta name="claude:search" content="A page that runs the iPhone dance game DDR S in the browser from the player's own .ipa file. The player picks the file, the page builds the game in the browser and keeps it, then the game plays full screen with touch controls. Dark, game-first page with one large portrait game screen.">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 16px -apple-system, Helvetica, Arial, sans-serif; overflow: hidden; }
+  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; display: flex; align-items: center; justify-content: center; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #screen { display: block; touch-action: none; image-rendering: auto; }
+  .box { max-width: 30em; padding: 1.5em; text-align: center; line-height: 1.5; }
+  .box h1 { font-size: 1.4em; margin: 0 0 .6em; color: #fff; }
+  label.button { display: inline-block; margin-top: 1em; padding: .8em 1.4em; border-radius: .6em; background: #2a6df4; color: #fff; font-weight: 600; }
+  #status { position: fixed; left: 0; right: 0; bottom: 1em; text-align: center; color: #aaa; font-size: 14px; pointer-events: none; }
+  #forget { position: fixed; top: .5em; right: .5em; background: none; border: 0; color: #555; font-size: 12px; }
+  small { color: #888; }
+  #logbtn { position: fixed; top: calc(env(safe-area-inset-top) + 4px); left: 4px; z-index: 5; background: rgba(0,0,0,.5); color: #aaa; border: 1px solid #444; border-radius: 6px; font-size: 12px; padding: 6px 10px; }
+  #logbox { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.92); color: #ddd; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px); }
+  #logbox[hidden] { display: none; }
+  #logbox pre { flex: 1; overflow: auto; margin: 8px 0 0; font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+  #logbox .row { display: flex; gap: 8px; } #logbox button { font-size: 15px; padding: 8px 14px; border-radius: 8px; border: 0; background: #333; color: #fff; }
+  #logbox .msg { color: #ff8080; font-size: 14px; }
+  #logbox .timing { align-items: center; margin-top: 8px; flex-wrap: wrap; font-size: 14px; } #logbox .timing b { min-width: 4.5em; text-align: center; }
+</style>
+</head>
+<body>
+  <div id="pick" class="box" hidden>
+    <h1>DDR S</h1>
+    <p>Choose your own copy of the game: the <b>DDR S .ipa</b> file (European version 1.1.5).
+      It stays on this device - nothing is uploaded. The first time, the game is built from it in this browser (a few seconds).</p>
+    <label class="button">Choose .ipa<input id="file" type="file" accept=".ipa,application/octet-stream" hidden></label>
+    <p><small>Tip: on iPhone, use Share &rarr; Add to Home Screen to play full screen.</small></p>
+  </div>
+  <div id="game" hidden><canvas id="screen" width="320" height="480"></canvas></div>
+  <button id="forget" hidden>use another .ipa</button>
+  <button id="logbtn">options</button>
+  <div id="logbox" hidden><div class="row"><button id="logclose">Close</button><button id="logcopy">Copy</button></div>
+    <div class="row timing"><span>Timing (arrows late? press &minus;, early? press +):</span><button id="tminus">&minus;</button><b id="tval">0 ms</b><button id="tplus">+</button></div>
+    <div class="row timing"><span>Quality:</span><button id="qauto">Auto</button><button id="qbal">Balanced</button><button id="qsharp">Sharp</button><small id="qnote"></small></div>
+    <div class="row timing"><span>Songs:</span><button id="unlock">Unlock all songs</button><small id="unote"></small></div><div class="msg" id="logmsg"></div><div class="loghead">Log (for reporting problems)</div><pre id="logtext"></pre></div>
+  <div id="status">Loading ...</div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

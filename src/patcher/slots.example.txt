@@ -1,0 +1,6 @@
+# slots.txt - which game song each of your songs replaces (optional).
+# One line per song:  SLOT NUMBER = the song's folder name in "Custom Songs"
+# Slot numbers: run "List slots.bat". Slots 25 and 26 (the tutorial) can't be used.
+# Songs not listed here take the free slots in order, starting at 0.
+# 3 = My First Song
+# 10 = Another Song
